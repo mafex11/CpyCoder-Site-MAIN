@@ -2,7 +2,6 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { LiquidGlass } from "react-liquid-glass-svg";
 
 const steps = [
   {
@@ -29,48 +28,41 @@ const steps = [
 
 export function HowItWorks() {
   const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section id="how-it-works" ref={ref} className="relative px-4 py-24 sm:py-32">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-3xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="text-center mb-14"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-3">
             How it works
           </h2>
-          <p className="text-white/40 text-lg">
+          <p className="text-black/40 text-base">
             Four steps, ten seconds.
           </p>
         </motion.div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {steps.map((step, i) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -20 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.15 }}
+              transition={{ duration: 0.4, delay: i * 0.1 }}
+              className="rounded-xl border border-black/6 bg-black/[0.015] p-5 flex gap-5 items-start hover:bg-black/[0.03] transition-colors duration-200"
             >
-              <LiquidGlass
-                glassBorder
-                backdropBlur={3}
-                tintColor="rgba(255,255,255,0.02)"
-                displacementScale={40}
-                className="rounded-xl p-6 flex gap-6 items-start group hover:scale-[1.01] transition-transform duration-300"
-              >
-                <span className="text-3xl font-bold bg-gradient-to-b from-violet-400 to-purple-600 bg-clip-text text-transparent shrink-0 font-mono">
-                  {step.number}
-                </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-1">{step.title}</h3>
-                  <p className="text-sm text-white/40 leading-relaxed">{step.description}</p>
-                </div>
-              </LiquidGlass>
+              <span className="text-2xl font-bold text-black/15 shrink-0 font-mono tabular-nums">
+                {step.number}
+              </span>
+              <div>
+                <h3 className="text-base font-semibold text-black mb-1">{step.title}</h3>
+                <p className="text-sm text-black/40 leading-relaxed">{step.description}</p>
+              </div>
             </motion.div>
           ))}
         </div>

@@ -6,14 +6,12 @@ import { Demo } from "@/components/Demo";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { MeshBackground } from "@/components/MeshBackground";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <MeshBackground />
+    <div className="relative min-h-screen">
       <Navbar />
-      <main className="relative z-10">
+      <main>
         <Hero />
         <Features />
         <Demo />
